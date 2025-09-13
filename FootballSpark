@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>FootballSpark — Igniting Passion for the Beautiful Game</title>
+  <meta name="description" content="FootballSpark — facts, tactics, history, highlights and community for football fans.">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --green:#0b8a3e; --dark:#0b1a13; --muted:#6b7280; --card:#ffffff;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{font-family:Inter,system-ui,Segoe UI,Roboto,Arial; margin:0;color:#0f172a;background:#f7fafc}
+    header{background:linear-gradient(180deg, rgba(11,138,62,0.95), rgba(11,138,62,0.85)), url('https://images.unsplash.com/photo-1547721064-da6cfb341d50?q=80&w=1400&auto=format&fit=crop&ixlib=rb-4.0.3&s=9a3db3f0af1f9bd9f9f1eea2b0b0f9a9') center/cover no-repeat; color:white; padding:56px 20px}
+    .container{max-width:1100px;margin:0 auto}
+    .nav{display:flex;align-items:center;justify-content:space-between}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{width:56px;height:56px;border-radius:10px;background:rgba(255,255,255,0.12);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px}
+    nav a{color:white;text-decoration:none;margin-left:18px;font-weight:600}
+    .hero{padding:28px 0 8px}
+    .hero h1{font-size:40px;margin:0 0 8px}
+    .hero p{margin:0;color:rgba(255,255,255,0.95)}
+
+    main{padding:36px 20px}
+    section{padding:28px 0}
+    h2{font-size:28px;margin:0 0 14px}
+    .grid{display:grid;gap:18px}
+
+    /* News list */
+    .news-list{grid-template-columns:1fr;}
+    .news-item{display:flex;gap:16px;background:var(--card);padding:12px;border-radius:12px;box-shadow:0 6px 18px rgba(6,10,15,0.06);align-items:center}
+    .news-item img{width:120px;height:72px;object-fit:cover;border-radius:8px}
+    .news-item .meta{flex:1}
+    .muted{color:var(--muted);font-size:14px}
+
+    /* Highlights */
+    .highlight-wrapper{display:flex;gap:18px;align-items:flex-start}
+    .video-preview{flex:1;min-height:170px;background:#000;border-radius:12px;display:flex;align-items:center;justify-content:center;color:white}
+    .video-meta{flex:1}
+
+    /* Players */
+    .cards{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+    .card{background:var(--card);padding:12px;border-radius:12px;box-shadow:0 6px 18px rgba(6,10,15,0.06)}
+    .card img{width:100%;height:150px;object-fit:cover;border-radius:8px}
+
+    /* Tactics */
+    .tactic{background:linear-gradient(180deg,#fff,#f8fafb);padding:14px;border-radius:12px}
+
+    /* Contact */
+    .contact{display:grid;grid-template-columns:1fr 320px;gap:18px}
+    form{display:flex;flex-direction:column;gap:10px}
+    input,textarea{padding:10px;border-radius:8px;border:1px solid #e6eef2;font-size:14px}
+    button.primary{background:var(--green);color:white;padding:12px;border-radius:10px;border:0;font-weight:700}
+
+    footer{padding:22px 20px;background:#06211a;color:#ccefe0}
+
+    /* Responsive */
+    @media(min-width:900px){
+      .news-list{grid-template-columns:1fr}
+      .highlight-wrapper{align-items:center}
+    }
+    @media(max-width:700px){
+      .nav a{display:none}
+      .contact{grid-template-columns:1fr}
+      header{padding:36px 14px}
+      .hero h1{font-size:28px}
+    }
+
+    /* Simple page-switcher classes */
+    .page{display:none}
+    .page.active{display:block}
+    .topnav{display:flex;gap:12px}
+    .topnav button{background:transparent;border:0;color:white;font-weight:600;cursor:pointer}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <div class="logo">FS</div>
+        <div>
+          <div style="font-weight:800;font-size:18px">FootballSpark</div>
+          <div style="font-size:12px;color:rgba(255,255,255,0.9)">Igniting Passion for the Beautiful Game</div>
+        </div>
+      </div>
+      <div class="topnav">
+        <button data-page="home">Home</button>
+        <button data-page="tactics">Tactics</button>
+        <button data-page="facts">Fun Facts</button>
+        <button data-page="history">History</button>
+        <button data-page="news">News</button>
+        <button data-page="players">Players</button>
+        <button data-page="contact">Contact</button>
+      </div>
+    </div>
+    <div class="container hero">
+      <h1>Welcome to FootballSpark</h1>
+      <p>Your hub for football facts, tactics, history, highlights and community — beautifully simple.</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- HOME -->
+    <section id="home" class="page active">
+      <h2>Featured</h2>
+      <div class="grid" style="grid-template-columns:2fr 1fr;gap:18px">
+        <div class="card" style="padding:18px">
+          <h3 style="margin-top:0">Deep Dives & Quick Reads</h3>
+          <p class="muted">Explore our latest guides on tactics, historic timelines, and bite-sized fun facts for fans of every level.</p>
+          <hr style="margin:12px 0">
+          <div style="display:flex;gap:12px">
+            <div style="flex:1">
+              <strong>Spotlight:</strong>
+              <p class="muted" style="margin:4px 0">How gegenpressing changed modern football — simplified with diagrams and match clips.</p>
+            </div>
+            <div style="width:140px">
+              <img src="https://images.unsplash.com/photo-1517927033932-b3d3f7a4617d?q=80&w=700&auto=format&fit=crop&ixlib=rb-4.0.3&s=2c2b8d1b2b1c" alt="football" style="width:100%;border-radius:8px">
+            </div>
+          </div>
+        </div>
+
+        <aside>
+          <div class="card">
+            <h4 style="margin-top:0">Quick Links</h4>
+            <ul style="padding-left:16px;margin:8px 0;color:var(--muted)">
+              <li>Formation Cheatsheet</li>
+              <li>Top 50 Football Facts</li>
+              <li>Historic Matches Timeline</li>
+            </ul>
+            <hr>
+            <p class="muted" style="font-size:13px">Monetization: placeholder Ad areas are included below — when you add Google AdSense use responsive ad units in the sections you prefer.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- TACTICS -->
+    <section id="tactics" class="page">
+      <h2>Football Tactics — Explained</h2>
+      <p class="muted">From basic formations to modern pressing systems. Illustrated with simple diagrams you can edit.</p>
+      <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin-top:12px">
+        <div class="tactic">
+          <h3>Classic 4-4-2</h3>
+          <p class="muted">Solid, balanced. Two strikers, two banks of four — easy to understand and great for quick transitions.</p>
+          <img src="https://images.unsplash.com/photo-1518081461908-75b7a0e0b6c9?q=80&w=1000&auto=format&fit=crop&ixlib=rb-4.0.3&s=6c8e9a6b2f2a" style="width:100%;border-radius:8px;margin-top:8px">
+        </div>
+        <div class="tactic">
+          <h3>Gegenpress / High Press</h3>
+          <p class="muted">Win the ball back quickly after losing it. Requires fitness and quick transitions — used by many top sides.</p>
+        </div>
+        <div class="tactic">
+          <h3>3-5-2 & Wingbacks</h3>
+          <p class="muted">Wingbacks provide width while three center-backs keep defensive solidity.</p>
+        </div>
+      </div>
+
+      <h3 style="margin-top:18px">Formation Diagrams (editable)</h3>
+      <p class="muted">Copy these SVGs or images into your page to create diagrams for posts or share on socials.</p>
+      <pre style="background:#0f172a;color:#e6f7ec;padding:12px;border-radius:8px;overflow:auto">&lt;!-- SVG formation example --&gt;
+&lt;svg width="320" height="200" viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg"&gt;
+  &lt;rect width="320" height="200" rx="10" fill="#f8fafb"/&gt;
+  &lt;circle cx="160" cy="30" r="10" fill="#0b8a3e"/&gt;
+  &lt;!-- add more circles for players --&gt;
+&lt;/svg&gt;
+</pre>
+    </section>
+
+    <!-- FUN FACTS -->
+    <section id="facts" class="page">
+      <h2>Fun Facts</h2>
+      <div class="grid cards" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr));">
+        <div class="card">
+          <h4>Fastest Goal Ever</h4>
+          <p class="muted">The fastest professional goal was scored in a few seconds after kick-off. (Add exact stats you prefer.)</p>
+        </div>
+        <div class="card">
+          <h4>Most Red Cards in a Match</h4>
+          <p class="muted">Some matches have turned into chaos — this page collects the wildest examples.</p>
+        </div>
+        <div class="card">
+          <h4>Weird Transfer Stories</h4>
+          <p class="muted">Players who swapped rival clubs, surprise loans, and transfer sagas explained.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- HISTORY -->
+    <section id="history" class="page">
+      <h2>History of Football</h2>
+      <p class="muted">A simple timeline showing the milestones of the sport.</p>
+      <div style="display:flex;flex-direction:column;gap:10px;margin-top:8px">
+        <div style="background:var(--card);padding:12px;border-radius:10px">1800s — Rules codified in England</div>
+        <div style="background:var(--card);padding:12px;border-radius:10px">1930 — First FIFA World Cup (Uruguay)</div>
+        <div style="background:var(--card);padding:12px;border-radius:10px">1950s–2000s — Global growth, legendary players and tactics</div>
+      </div>
+    </section>
+
+    <!-- NEWS -->
+    <section id="news" class="page">
+      <h2>Latest News</h2>
+      <div class="grid news-list" style="margin-top:12px">
+        <article class="news-item">
+          <img src="https://images.unsplash.com/photo-1544893073-6a4e2d1a0b8e?q=80&w=700&auto=format&fit=crop&ixlib=rb-4.0.3&s=1c2f1a2b3c4d" alt="match">
+          <div class="meta">
+            <h3 style="margin:0">Championship Thriller Decides Promotion</h3>
+            <div class="muted">A penalty shootout in the final secured promotion for the underdogs.</div>
+          </div>
+        </article>
+
+        <article class="news-item">
+          <img src="https://images.unsplash.com/photo-1517923762909-d7cdd1f5972d?q=80&w=700&auto=format&fit=crop&ixlib=rb-4.0.3&s=ab2c3d4e5f6a" alt="player">
+          <div class="meta">
+            <h3 style="margin:0">Rising Star Breaks Youth Records</h3>
+            <div class="muted">A 17-year-old forward has taken the league by storm with impressive finishing.</div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Placeholder for Google AdSense - replace with your ad code -->
+      <div style="margin-top:14px;padding:12px;background:#fff;border-radius:12px;text-align:center">[AdSense Placeholder — put your responsive ad unit here]</div>
+    </section>
+
+    <!-- PLAYERS -->
+    <section id="players" class="page">
+      <h2>Players & Legends</h2>
+      <div class="grid cards" style="margin-top:12px">
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1518183214770-9cffbec72538?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=3a4b5c6d7e8f" alt="player">
+          <h4>Mohamed Salah</h4>
+          <div class="muted">Liverpool — Forward</div>
+        </div>
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1521412644187-c49fa049e84d?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=4b5c6d7e8f9a" alt="player2">
+          <h4>Erling Haaland</h4>
+          <div class="muted">Manchester City — Forward</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="page">
+      <h2>Contact & Community</h2>
+      <div class="contact" style="margin-top:12px">
+        <div>
+          <p class="muted">Have a story idea or want to collaborate? Send us a message or join our community.</p>
+          <h3 style="margin-bottom:6px">Newsletter</h3>
+          <p class="muted">Sign up for weekly football facts and tactics straight to your inbox.</p>
+          <!-- simple newsletter form placeholder - recommended to use Google Forms / Mailchimp for production -->
+          <form onsubmit="event.preventDefault();alert('Thanks! Replace this with your form integration.');">
+            <input type="email" placeholder="Your email" required>
+            <button class="primary">Subscribe</button>
+          </form>
+        </div>
+
+        <aside class="card">
+          <h4 style="margin-top:0">Send a message</h4>
+          <form onsubmit="event.preventDefault();alert('Message sent (demo). Replace with your preferred form backend)')">
+            <input placeholder="Name" required>
+            <input placeholder="Email" type="email" required>
+            <textarea placeholder="Message" rows="5"></textarea>
+            <button class="primary">Send</button>
+          </form>
+        </aside>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container" style="display:flex;justify-content:space-between;align-items:center">
+      <div>© 2025 FootballSpark — All Rights Reserved</div>
+      <div style="font-size:13px;color:#bfe7cb">Follow: Instagram • X • YouTube</div>
+    </div>
+  </footer>
+
+  <script>
+    // Simple client-side page switcher (keeps everything in a single HTML file so you can host anywhere)
+    const buttons = document.querySelectorAll('[data-page]');
+    const pages = document.querySelectorAll('.page');
+    buttons.forEach(b=>b.addEventListener('click', ()=>{
+      const target = b.getAttribute('data-page');
+      pages.forEach(p=>p.classList.toggle('active', p.id===target));
+      window.scrollTo({top:0,behavior:'smooth'});
+    }));
+
+    // Optional: highlight current nav button (basic)
+    buttons.forEach(b=>b.addEventListener('click', ()=>{
+      buttons.forEach(x=>x.style.opacity=1);
+      b.style.opacity=1;
+    }));
+
+    // Accessibility: allow deep linking using #page
+    const hash = location.hash.replace('#','');
+    if(hash){
+      const el = document.getElementById(hash);
+      if(el) pages.forEach(p=>p.classList.toggle('active', p===el));
+    }
+  </script>
+
+  <!-- NOTES FOR DEPLOYMENT (do not remove):
+     1) This single-file site is ready to upload to any static host (Netlify, Vercel, GitHub Pages, or your own server).
+     2) To use Google AdSense: sign up for AdSense and paste your responsive ad unit code where the [AdSense Placeholder] is.
+        - Replace the placeholder div with the ad <ins> element and your script.
+     3) To collect messages: connect the contact form to Formspree, Google Forms, or your backend.
+     4) Replace image URLs with your own assets (in /images/) if you host files yourself.
+  -->
+</body>
+</html>
